@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Anniversary</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+
+        <!--
+            passcode
+        -->
+        <div class="bg-glow"></div>
+        <div class="h-cont" id="hearts"></div>
+        <section id="passcode-screen">
+            <div class="passcode-box">
+                <div class="lock-icon">♡</div>
+                <p class="subtitle">Sayang! Aku ada sesuatu untukmu</p>
+                <h1>Passcode</h1>
+                <p class="description">Masukin kodenya dulu ya..</p>
+                <div class="password-display">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="keypad">
+                    <button data-number="1">1</button>
+                    <button data-number="2">2</button>
+                    <button data-number="3">3</button>
+                    <button data-number="4">4</button>
+                    <button data-number="5">5</button>
+                    <button data-number="6">6</button>
+                    <button data-number="7">7</button>
+                    <button data-number="8">8</button>
+                    <button data-number="9">9</button>
+                    <button class="zero" data-number="0">0</button>
+                    <button class="delete" id="delete">⌫</button>
+                </div>
+                <button id="continue-btn" disabled>
+                    Continue <span>→</span>
+                </button>
+                <p id="error-message"></p>
+                <p class="footer-text">MADE WITH LOVE</p>
+            </div>
+        </section>
+
+
+        <!--
+            greeting screen
+        -->
+        <section id="greeting-screen" class="hidden">
+            <figure class="polaroid p1">
+                <img src="pict/rel.jpg" alt="">
+                <figcaption>♡</figcaption>
+            </figure>
+            <figure class="polaroid p2">
+                <img src="pict/cny.jpg" alt="">
+                <figcaption>favorit</figcaption>
+            </figure>
+            <figure class="polaroid p3">
+                <img src="pict/gr.jpeg" alt="">
+                <figcaption>hari itu</figcaption>
+            </figure>
+            <figure class="polaroid p4">
+                <img src="pict/fd.jpg" alt="">
+                <figcaption>kita</figcaption>
+            </figure>
+
+            <div class="greeting-content">
+                <p class="subtitle">Ingat hari ini?</p>
+                <h1>Happy 1st Anniversary</h1>
+                <p>
+                    Hari ini, aku mau recap perjalanan kita ya!
+                </p>
+                <div class="greeting-heart">♡</div>
+                <button id="next-btn" class="next-btn">
+                    Recap cerita kita <span>↓</span>
+                </button>
+            </div>
+        </section>
+
+
+        <!--
+            Recap screen
+        -->
+        <section id="page-2" class="hidden">
+            <div class="page-content">
+
+                <!--
+                    HALAMAN RECAP
+                    12 foto polaroid. Foto bulan 1 menonjol dan bisa dipencet
+                    untuk scroll otomatis ke halaman bulan 1.
+                -->
+                <section class="recap">
+                    <div class="recap-head reveal">
+                        <p class="month-label">SETAHUN BERSAMAMU</p>
+                        <h2>Anniversary</h2>
+                        <p class="recap-sub">12 bulan, 12 cerita kecil kita.</p>
+                    </div>
+
+                    <div class="recap-grid reveal">
+                        <a href="#bulan-1" class="snap snap-main" data-goto="bulan-1">
+                            <span class="photo"><img src="pict/m1.jpg" alt=""></span>
+                            <span class="cap">Desember</span>
+                            <span class="hint">Tekan ini ↓</span>
+                        </a>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m2.jpg" alt=""></span>
+                            <span class="cap">Januari</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m3.jpeg" alt=""></span>
+                            <span class="cap">Februari</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m4.jpeg" alt=""></span>
+                            <span class="cap">Maret</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m5.jpeg" alt=""></span>
+                            <span class="cap">April</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m6.jpeg" alt=""></span>
+                            <span class="cap">Mei</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m7.jpeg" alt=""></span>
+                            <span class="cap">Juni</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m8.jpeg" alt=""></span>
+                            <span class="cap">Juli</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m9.jpg" alt=""></span>
+                            <span class="cap">Agustus</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m10.jpg" alt=""></span>
+                            <span class="cap">September</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m11.jpg" alt=""></span>
+                            <span class="cap">Oktober</span>
+                        </div>
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m12.png" alt=""></span>
+                            <span class="cap">November</span>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!--
+                    Monthly Recap
+                -->
+                <section class="month" id="bulan-1">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m1.jpg" alt=""></span>
+                            <span class="cap">1</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">01</span>
+                        <p class="month-label">BULAN KE-1</p>
+                        <h2>Awal Semesta</h2>
+                        <p>Kali pertama kita menjalani hari bersama, dan kali pertama kita mulai menulis cerita di buku kisah kita.</p>
+                    </div>
+                </section>
+
+                <section class="month flip" id="bulan-2">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m2.jpg" alt=""></span>
+                            <span class="cap">Bulan 2</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">02</span>
+                        <p class="month-label">BULAN KE-2</p>
+                        <h2>Lilin ke-17</h2>
+                        <p>Lilin ke-17 seorang laki-laki, dihiasi indah oleh kehadirannya.</p>
+                    </div>
+                </section>
+
+                <section class="month" id="bulan-3">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m3.jpeg" alt=""></span>
+                            <span class="cap">Bulan 3</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">03</span>
+                        <p class="month-label">BULAN KE-3</p>
+                        <h2>Merah Hangat</h2>
+                        <p>Bulan merah yang membawa pengalaman-pengalaman baru, dan membuat kita larut dalam euforia.</p>
+                    </div>
+                </section>
+
+                <section class="month flip" id="bulan-4">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m4.jpeg" alt=""></span>
+                            <span class="cap">Bulan 4</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">04</span>
+                        <p class="month-label">BULAN KE-4</p>
+                        <h2>Dawai Senja</h2>
+                        <p>Iringan musik indah yang kita ukir bersama, dan kita dengarkan bersama.</p>
+                    </div>
+                </section>
+
+                <section class="month" id="bulan-5">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m5.jpeg" alt=""></span>
+                            <span class="cap">Bulan 5</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">05</span>
+                        <p class="month-label">BULAN KE-5</p>
+                        <h2>Jejak Juara</h2>
+                        <p>Bersama-sama meraih tujuan, walau kadang ada rintangan di sepanjang jalan.</p>
+                    </div>
+                </section>
+
+                <section class="month flip" id="bulan-6">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m6.jpeg" alt=""></span>
+                            <span class="cap">Bulan 6</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">06</span>
+                        <p class="month-label">BULAN KE-6</p>
+                        <h2>Babak Baru</h2>
+                        <p>Seorang anak yang kini tumbuh dewasa, dengan medali di lehernya dan kekasih di sisinya.</p>
+                    </div>
+                </section>
+
+                <section class="month" id="bulan-7">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m7.jpeg" alt=""></span>
+                            <span class="cap">Bulan 7</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">07</span>
+                        <p class="month-label">BULAN KE-7</p>
+                        <h2>Tawa Membeku</h2>
+                        <p>Hari-hari indah yang membekukan tawa kita dalam ingatan.</p>
+                    </div>
+                </section>
+
+                <section class="month flip" id="bulan-8">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m8.jpeg" alt=""></span>
+                            <span class="cap">Bulan 8</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">08</span>
+                        <p class="month-label">BULAN KE-8</p>
+                        <h2>Potret Rasa</h2>
+                        <p>Kita mencetak memori rasa dalam potret-potret yang indah.</p>
+                    </div>
+                </section>
+
+                <section class="month" id="bulan-9">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m9.jpg" alt=""></span>
+                            <span class="cap">Bulan 9</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">09</span>
+                        <p class="month-label">BULAN KE-9</p>
+                        <h2>Cahaya Favorit</h2>
+                        <p>Lilin ke-16 ditiup, ditemani sebuah cincin perjanjian.</p>
+                    </div>
+                </section>
+
+                <section class="month flip" id="bulan-10">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m10.jpg" alt=""></span>
+                            <span class="cap">Bulan 10</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">10</span>
+                        <p class="month-label">BULAN KE-10</p>
+                        <h2>Jarak Terbentang</h2>
+                        <p>Untuk pertama kalinya, semesta memisahkan kita untuk sementara waktu.</p>
+                    </div>
+                </section>
+
+                <section class="month" id="bulan-11">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m11.jpg" alt=""></span>
+                            <span class="cap">Bulan 11</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">11</span>
+                        <p class="month-label">BULAN KE-11</p>
+                        <h2>Rindu Terjaga</h2>
+                        <p>Masih tersisa bayang-bayang di dalam pikiran, menemani malam yang terjaga.</p>
+                    </div>
+                </section>
+
+                <section class="month flip" id="bulan-12">
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m12.png" alt=""></span>
+                            <span class="cap">Bulan 12</span>
+                        </div>
+                    </div>
+                    <div class="month-text reveal">
+                        <span class="month-num">12</span>
+                        <p class="month-label">BULAN KE-12</p>
+                        <h2>Menjahit Jeda</h2>
+                        <p>Jeda sementara yang menyakitkan, tapi justru membangun kita.</p>
+                    </div>
+                </section>
+
+
+                <!--
+                    Bulan 13
+                    Foto di tengah, judul di kiri, pesan di kanan.
+                -->
+                <section class="month month-center" id="bulan-13">
+                    <div class="month-text month-left reveal">
+                        <span class="month-num">13</span>
+                        <p class="month-label">BULAN KE-13</p>
+                        <h2>Buku yang Sama, Bab Berbeda</h2>
+                    </div>
+
+                    <div class="month-photo reveal">
+                        <div class="snap">
+                            <span class="photo"><img src="pict/m13.jpeg" alt=""></span>
+                            <span class="cap">Bulan 13</span>
+                        </div>
+                    </div>
+
+                    <div class="month-text month-right reveal">
+                        <p>Akhir dari satu bagian cerita, sekaligus permulaan bagian yang baru. Masih di buku yang sama.</p>
+                    </div>
+                </section>
+
+
+                <!--
+                    HALAMAN VIDEO
+                    Video bergaya polaroid, di antara bulan 13 dan surat.
+                    Musik latar mengecil (tidak berhenti) saat video diputar.
+                -->
+                <section class="video-page" id="video-page">
+                    <div class="video-stage reveal">
+                        <p class="month-label">VIDEO SPESIAL</p>
+
+                        <div class="snap snap-video">
+                            <span class="photo">
+                                <video id="memory-video" controls playsinline preload="metadata">
+                                    <source src="pict/kita.mp4" type="video/mp4">
+                                </video>
+                            </span>
+                            <span class="cap">♡♡♡♡♡♡♡♡♡♡♡♡</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!--
+                    HALAMAN TERAKHIR: SURAT
+                    Amplop yang dibuka dengan ditekan. Setelah terbuka,
+                    muncul surat dengan kolom balasan ke WhatsApp.
+                -->
+                <section class="finale" id="finale">
+                    <div class="finale-stage reveal">
+
+                        <div class="envelope-wrap">
+                            <p class="month-label">SATU SURAT TERAKHIR</p>
+                            <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka surat">
+                                <div class="env-back"></div>
+                                <div class="env-paper"></div>
+                                <div class="env-front"></div>
+                                <div class="env-flap"></div>
+                                <div class="env-seal">♡</div>
+                            </div>
+                            <p class="env-hint">Tekan amplopnya</p>
+                        </div>
+
+                        <div class="letter-card">
+                            <p class="letter-hi">Sayangku,</p>
+                            <p>Happy anniversary ya. Hari ini kita memulai tahun baru dalam hubungan kita. Aku nggak mau mengatakan hal-hal yang sedih di sini. Yang pasti, aku sangat sayang sama kamu, sangat cinta sama kamu.</p>
+                            <p>Aku ingin kamu menemaniku di setiap sisa waktu hidupku. Aku ingin kamu berperan dalam cerita hidupku. Aku ingin kamu baik-baik saja ya di sana. Selalu bahagia. Lakukan apa pun yang kamu mau, asalkan baik ya. Aku akan mendukungmu dari sini. Dan kalau kamu lagi sedih, marah, atau kesal, aku selalu ada di sini ya.</p>
+                            <p>Setelah ini aku janji akan membuat hubungan kita meriah. Kita cari cara supaya selalu meriah selamanya ya. Nanti kita berkelana ke tempat-tempat yang berbeda. Jangan takut aku hilang rasa ya, sampai nanti nggak akan berubah. Biar langit jadi saksi cinta ini abadi.</p>
+                            <p>Atas nama-Nya ku bersumpah</p>
+                            <p>Kita buat selamanya</p>
+                            <p>Lebih dalam dari samudra</p>
+                            <p>Luasnya kalahkan angkasa</p>
+                            <p>Maaf kalau kadang aku ala kadarnya.</p>
+                            <p class="letter-sign">Dengan sepenuh hati,<br>Aku</p>
+
+                            <div class="reply">
+                                <p class="reply-label">BALAS SURAT INI</p>
+                                <textarea id="reply-text" rows="4" placeholder="Tulis balasanmu di sini..."></textarea>
+                                <button id="reply-send" class="reply-btn">Kirim lewat WhatsApp ♡</button>
+                                <p id="reply-note"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+
+        <audio id="bgm" loop>
+            <source src="music/meriahselamanya.mp3" type="audio/mpeg">
+        </audio>
+
+    </body>
+</html>

@@ -1,0 +1,1462 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap');
+
+
+/*
+   1. RESET
+   Menghapus margin dan padding bawaan browser supaya semua
+   elemen mulai dari kondisi yang sama.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/*
+   2. GLOBAL
+   Latar halaman, warna teks, dan font utama.
+*/
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 50% 45%, #49202D 0%, transparent 55%),
+        linear-gradient(135deg, #18080E, #30101D, #19080F);
+    color: #F7E8E4;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/*
+   3. SCROLLBAR
+   Scrollbar disembunyikan, halaman tetap bisa di-scroll
+   dengan mouse, trackpad, dan sentuhan.
+*/
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+
+/*
+   4. UTILITAS
+   Class kecil yang dipakai JavaScript untuk mengatur tampil,
+   hilang, dan getar.
+*/
+
+/*
+   .hidden
+   Menyembunyikan elemen sepenuhnya.
+*/
+.hidden {
+    display: none !important;
+}
+
+/*
+   .fade-out
+   Animasi layar passcode menghilang setelah kode benar.
+*/
+.fade-out {
+    animation: fadeOut 0.7s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.94);
+        filter: blur(8px);
+    }
+}
+
+/*
+   .shake
+   Kotak passcode bergetar saat kode salah.
+*/
+.shake {
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20%, 60% {
+        transform: translateX(-8px);
+    }
+    40%, 80% {
+        transform: translateX(8px);
+    }
+}
+
+
+/*
+   5. LATAR BELAKANG
+   Glow di tengah layar dan hati yang melayang naik.
+*/
+
+/*
+   Background glow
+   Lingkaran besar yang di-blur, berdenyut pelan.
+*/
+.bg-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #A34352;
+    filter: blur(180px);
+    opacity: 0.16;
+    animation: glow 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes glow {
+    from {
+        opacity: 0.10;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 0.24;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/*
+   Floating hearts
+   Wadah dan hati yang dibuat oleh JavaScript.
+*/
+.h-cont {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #E8B9B6;
+    opacity: 0;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.45;
+    }
+    80% {
+        opacity: 0.25;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+
+/*
+   6. TEKS BERSAMA
+   Subtitle dan judul h1 dipakai di layar passcode dan sapaan.
+*/
+.subtitle {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #C77D83;
+    margin-bottom: 8px;
+}
+
+.passcode-box h1,
+.greeting-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 34px;
+    letter-spacing: 1px;
+}
+
+
+/*
+   7. LAYAR 1: PASSCODE
+*/
+
+/*
+   Wadah layar
+   Memenuhi tinggi layar dan menengahkan kotak passcode.
+*/
+#passcode-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/*
+   Kotak kaca (glass card)
+   Kotak transparan dengan blur, muncul dengan animasi masuk.
+*/
+.passcode-box {
+    width: 290px;
+    max-width: 100%;
+    padding: 20px 20px 16px;
+    text-align: center;
+    background: rgba(255, 230, 230, 0.055);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 220, 220, 0.18);
+    border-radius: 20px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    animation: cardEnter 1.2s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.94);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/*
+   Ikon hati dan teks judul
+   Hati berdenyut pelan di atas judul.
+*/
+.lock-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: #E8B9B6;
+    margin-bottom: 8px;
+    animation: heartBeat 3s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.10);
+    }
+}
+
+.description {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #CDAEB1;
+}
+
+/*
+   Indikator digit (4 bulatan)
+   Bulatan terisi saat angka ditekan (class .filled dari JS).
+*/
+.password-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 18px 0 20px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border: 1px solid #C77D83;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #F3D5D2;
+    font-size: 17px;
+    transition: 0.25s;
+}
+
+.dot.filled {
+    background: #E8B9B6;
+    border-color: #E8B9B6;
+    box-shadow: 0 0 12px rgba(232, 185, 182, 0.45);
+}
+
+/*
+   Keypad
+   Grid 3 kolom. Tombol 0 di kolom tengah, hapus di kolom kanan.
+*/
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    justify-content: center;
+    gap: 8px;
+}
+
+.keypad button {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 185, 182, 0.19);
+    background: rgba(112, 38, 56, 0.25);
+    color: #F3E8DF;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.keypad button:hover {
+    background: rgba(195, 103, 119, 0.3);
+    border-color: #C77D83;
+    transform: scale(1.06);
+    box-shadow: 0 0 18px rgba(199, 125, 131, 0.15);
+}
+
+.keypad button:active {
+    transform: scale(0.92);
+}
+
+.zero {
+    grid-column: 2;
+}
+
+.delete {
+    grid-column: 3;
+}
+
+/*
+   Tombol Continue
+   Nonaktif sampai 4 digit terisi.
+*/
+#continue-btn {
+    width: 100%;
+    padding: 11px;
+    margin-top: 17px;
+    border: 1px solid rgba(232, 185, 182, 0.25);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #843849, #A34352);
+    color: #FFF0EC;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#continue-btn span {
+    margin-left: 8px;
+}
+
+#continue-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #A34352, #C77D83);
+    box-shadow: 0 0 25px rgba(199, 125, 131, 0.2);
+    transform: translateY(-2px);
+}
+
+#continue-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/*
+   Pesan error dan teks footer
+*/
+#error-message {
+    min-height: 18px;
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #E8B9B6;
+}
+
+.footer-text {
+    margin-top: 12px;
+    font-size: 7px;
+    letter-spacing: 3px;
+    color: rgba(232, 185, 182, 0.45);
+}
+
+
+/*
+   8. LAYAR 2: SAPAAN
+*/
+
+/*
+   Wadah layar
+   overflow hidden supaya foto yang melayang tidak keluar layar.
+*/
+#greeting-screen {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    overflow: hidden;
+}
+
+/*
+   Isi teks di tengah
+   z-index 3 supaya selalu di atas foto polaroid.
+*/
+.greeting-content {
+    position: relative;
+    z-index: 3;
+    max-width: 500px;
+    animation: greetingEnter 1.8s ease both;
+}
+
+@keyframes greetingEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.greeting-content h1 {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.greeting-content > p:last-of-type {
+    color: #D5B8BA;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.greeting-heart {
+    margin-top: 35px;
+    font-size: 35px;
+    color: #E8B9B6;
+    animation: heartBeat 2s infinite;
+}
+
+/*
+   Tombol Next
+   Tombol bulat yang men-scroll ke halaman 2.
+*/
+.next-btn {
+    margin-top: 28px;
+    padding: 14px 32px;
+    border: 1px solid rgba(247, 232, 228, 0.4);
+    border-radius: 999px;
+    background: rgba(247, 232, 228, 0.08);
+    color: #F7E8E4;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.next-btn:hover {
+    background: rgba(247, 232, 228, 0.18);
+    transform: translateY(-2px);
+}
+
+/*
+   Foto polaroid
+   Posisinya bebas (absolute), miring (rotate), muncul dengan
+   pop-in lalu mengambang dengan drift.
+*/
+.polaroid {
+    position: absolute;
+    z-index: 2;
+    width: clamp(110px, 14vw, 190px);
+    padding: 8px 8px 0;
+    background: #fdf6f2;
+    border-radius: 4px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    rotate: var(--r);
+    animation:
+        pop-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) var(--in) both,
+        drift var(--dur) ease-in-out var(--start) infinite;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.polaroid figcaption {
+    padding: 8px 0 10px;
+    text-align: center;
+    color: #49202D;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/*
+   Posisi tiap foto
+   --r     : kemiringan
+   --in    : jeda sebelum foto muncul
+   --start : jeda sebelum mulai mengambang
+   --dur   : lama satu siklus mengambang
+*/
+.p1 { top: 10%;    left: 7%;   --r: -8deg; --in: 0.3s; --start: 1.5s; --dur: 7s; }
+.p2 { top: 14%;    right: 8%;  --r: 6deg;  --in: 0.6s; --start: 1.8s; --dur: 8s; }
+.p3 { bottom: 12%; left: 12%;  --r: 5deg;  --in: 0.9s; --start: 2.1s; --dur: 6.5s; }
+.p4 { bottom: 9%;  right: 11%; --r: -6deg; --in: 1.2s; --start: 2.4s; --dur: 7.5s; }
+
+/*
+   Animasi foto
+   pop-in : muncul dari kecil, berputar, dan blur
+   drift  : bergeser ke beberapa arah supaya terlihat mengambang
+*/
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        scale: 0.5;
+        rotate: calc(var(--r) - 25deg);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+        rotate: var(--r);
+        filter: blur(0);
+    }
+}
+
+@keyframes drift {
+    0%, 100% { translate: 0 0; }
+    25%      { translate: 10px -14px; }
+    50%      { translate: -6px -22px; }
+    75%      { translate: -12px -8px; }
+}
+
+
+/*
+   9. LAYAR 3: HALAMAN 2
+   Masih kosong, siap diisi.
+*/
+#page-2 {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+
+/*
+   10. RESPONSIVE
+*/
+
+/*
+   Layar lebar maksimal 700px (HP)
+   Foto dikecilkan dan digeser ke pojok.
+*/
+@media (max-width: 700px) {
+    .polaroid { width: 90px; }
+    .p1 { top: 4%;    left: 4%; }
+    .p2 { top: 6%;    right: 4%; }
+    .p3 { bottom: 6%; left: 4%; }
+    .p4 { bottom: 4%; right: 4%; }
+}
+
+/*
+   Layar lebar maksimal 420px (HP kecil)
+*/
+@media (max-width: 420px) {
+    #passcode-screen {
+        padding: 40px 16px;
+    }
+
+    .passcode-box {
+        width: 290px;
+        padding: 20px 18px 16px;
+    }
+
+    .greeting-content h1 {
+        font-size: 52px;
+    }
+}
+
+/*
+   Layar pendek (tinggi maksimal 650px)
+   Kotak passcode dipadatkan supaya muat.
+*/
+@media (max-height: 650px) {
+    #passcode-screen {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .passcode-box {
+        padding-top: 15px;
+        padding-bottom: 12px;
+    }
+
+    .password-display {
+        margin: 13px 0 15px;
+    }
+
+    .keypad {
+        gap: 6px;
+    }
+
+    .keypad button {
+        width: 46px;
+        height: 46px;
+    }
+
+    #continue-btn {
+        margin-top: 13px;
+    }
+
+    .footer-text {
+        margin-top: 9px;
+    }
+}
+
+/*
+   11. HALAMAN 2: RECAP DAN BULAN
+   Tambahan untuk recap 12 foto dan 12 halaman per bulan.
+*/
+
+/*
+   Halaman 2 tanpa padding
+   Menimpa padding 60px 20px yang lama, karena jarak sekarang
+   diatur oleh tiap bagian (recap dan month).
+*/
+#page-2 {
+    padding: 0;
+}
+
+/*
+   Efek muncul saat di-scroll
+   Elemen bergeser dari samping dan memudar masuk. Class .show
+   ditambahkan oleh script.js saat elemen terlihat di layar.
+*/
+.reveal {
+    opacity: 0;
+    transform: translate(var(--x, 0), 40px);
+    filter: blur(6px);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 1s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+}
+
+/*
+   Label kecil dan judul bersama
+   Dipakai di recap dan di tiap halaman bulan.
+*/
+.month-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #C77D83;
+    margin-bottom: 10px;
+}
+
+.recap h2,
+.month-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/*
+   Foto polaroid dengan aksen merah
+   Bingkai krem kemerahan, lakban merah di atas, bayangan merah
+   tipis, dan lapisan merah gelap di atas foto.
+*/
+.snap {
+    position: relative;
+    display: block;
+    padding: 10px 10px 0;
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(180deg, #fbebe8, #f1cfcc);
+    border-radius: 4px;
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(163, 67, 82, 0.35),
+        0 0 24px rgba(163, 67, 82, 0.18);
+    transition: rotate 0.4s ease, scale 0.4s ease, box-shadow 0.4s ease;
+}
+
+.snap::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 64px;
+    height: 22px;
+    margin-left: -32px;
+    background: rgba(163, 67, 82, 0.7);
+    border-radius: 2px;
+    rotate: -4deg;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.snap .photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.snap .photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.92) contrast(1.03);
+}
+
+.snap .photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(163, 67, 82, 0.2), rgba(24, 8, 14, 0.3));
+    pointer-events: none;
+}
+
+.snap .cap {
+    display: block;
+    padding: 10px 0 12px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #843849;
+}
+
+/*
+   Halaman recap
+   Judul di atas, lalu grid foto yang agak acak: miring berbeda
+   dan sebagian turun sedikit supaya tidak kaku.
+*/
+.recap {
+    min-height: 100vh;
+    padding: 90px 24px 110px;
+    text-align: center;
+}
+
+.recap h2 {
+    font-size: clamp(56px, 9vw, 96px);
+    line-height: 1.05;
+}
+
+.recap-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #D5B8BA;
+}
+
+.recap-grid {
+    max-width: 980px;
+    margin: 64px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 44px 30px;
+}
+
+.recap-grid .snap {
+    width: 100%;
+    rotate: var(--r, 0deg);
+}
+
+.recap-grid .snap:nth-child(3n + 1) { --r: -4deg; }
+.recap-grid .snap:nth-child(3n + 2) { --r: 3deg; }
+.recap-grid .snap:nth-child(3n)     { --r: -2deg; }
+.recap-grid .snap:nth-child(even)   { margin-top: 22px; }
+
+.recap-grid .snap:hover {
+    rotate: 0deg;
+    scale: 1.05;
+}
+
+/*
+   Foto bulan 1 (yang bisa dipencet)
+   Lebih besar, berdenyut dengan cahaya merah, dan punya lencana
+   "pencet aku".
+*/
+.snap-main {
+    scale: 1.1;
+    z-index: 2;
+    cursor: pointer;
+    animation: pulse-glow 2.4s ease-out infinite;
+}
+
+.recap-grid .snap-main:hover {
+    scale: 1.16;
+}
+
+.hint {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #A34352;
+    color: #FFF0EC;
+    font-size: 11px;
+    letter-spacing: 1px;
+    rotate: 6deg;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes pulse-glow {
+    0%   { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(199, 125, 131, 0.55); }
+    70%  { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 0 20px rgba(199, 125, 131, 0); }
+    100% { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(199, 125, 131, 0); }
+}
+
+/*
+   Halaman per bulan
+   Foto dan teks berdampingan. Class .flip menukar posisinya
+   (foto kanan, teks kiri) untuk bulan genap.
+*/
+.month {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(32px, 8vw, 110px);
+    padding: 80px 8vw;
+}
+
+.month.flip {
+    flex-direction: row-reverse;
+}
+
+/*
+   Arah geser saat muncul (--x dipakai oleh .reveal)
+   Foto masuk dari sisinya, teks dari sisi berlawanan.
+*/
+.month-photo { --x: -50px; }
+.month-text  { --x: 50px; }
+.month.flip .month-photo { --x: 50px; }
+.month.flip .month-text  { --x: -50px; }
+
+/*
+   Foto besar di halaman bulan
+   Miring dan mengambang pelan memakai animasi drift yang
+   sudah ada di bagian foto layar sapaan.
+*/
+.month-photo .snap {
+    width: clamp(230px, 28vw, 340px);
+    rotate: -3deg;
+    animation: drift 8s ease-in-out infinite;
+}
+
+.month.flip .month-photo .snap {
+    rotate: 3deg;
+}
+
+/*
+   Teks bulan
+   Angka besar samar di belakang, lalu label, judul, dan pesan.
+*/
+.month-text {
+    max-width: 420px;
+}
+
+.month-num {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(70px, 10vw, 120px);
+    line-height: 1;
+    color: rgba(199, 125, 131, 0.25);
+}
+
+.month-text h2 {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+}
+
+.month-text p:last-child {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #D5B8BA;
+}
+
+/*
+   Responsive halaman 2
+*/
+@media (max-width: 900px) {
+    .recap-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .month,
+    .month.flip {
+        flex-direction: column;
+        text-align: center;
+        padding: 80px 24px;
+    }
+
+    .month-photo { --x: 0px; }
+    .month-text  { --x: 0px; }
+    .month.flip .month-photo { --x: 0px; }
+    .month.flip .month-text  { --x: 0px; }
+}
+
+@media (max-width: 520px) {
+    .recap-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 18px;
+    }
+}
+
+/*
+   12. RECAP VERSI KECIL
+   Grid 6 kolom x 2 baris yang muat satu layar. Foto tanpa gaya
+   polaroid: cukup border merah tipis, dan nama bulan jadi label
+   kecil di dalam foto. Menimpa gaya recap sebelumnya.
+*/
+
+/*
+   Wadah recap
+   Isi dipusatkan di tengah layar supaya judul dan grid muat
+   dalam satu halaman.
+*/
+.recap {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.recap h2 {
+    font-size: clamp(44px, 7vw, 72px);
+}
+
+/*
+   Grid 6 kolom
+   Lebarnya dibatasi oleh tinggi layar (130vh) supaya 2 baris
+   foto tidak melebihi tinggi layar.
+*/
+.recap-grid {
+    width: min(980px, 100%, 130vh);
+    margin: 32px auto 0;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px 14px;
+}
+
+/*
+   Foto kecil dengan border tipis
+   Lakban dihilangkan, bingkai krem diganti border merah muda.
+*/
+.recap-grid .snap {
+    padding: 0;
+    background: none;
+    border: 2px solid rgba(232, 185, 182, 0.55);
+    border-radius: 6px;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.4),
+        0 0 14px rgba(163, 67, 82, 0.2);
+    margin-top: 0;
+}
+
+.recap-grid .snap::before {
+    display: none;
+}
+
+.recap-grid .snap .photo {
+    border-radius: 4px;
+}
+
+/*
+   Label bulan
+   Teks kecil di bagian bawah foto, di atas bayangan gelap.
+*/
+.recap-grid .snap .cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 16px 0 6px;
+    font-size: 12px;
+    color: #F7E8E4;
+    background: linear-gradient(transparent, rgba(24, 8, 14, 0.8));
+    border-radius: 0 0 4px 4px;
+}
+
+/*
+   Kemiringan
+   Dibuat lebih tipis supaya tetap tidak kaku tapi tidak
+   saling menabrak.
+*/
+.recap-grid .snap:nth-child(3n + 1) { --r: -2deg; }
+.recap-grid .snap:nth-child(3n + 2) { --r: 1.5deg; }
+.recap-grid .snap:nth-child(3n)     { --r: -1deg; }
+
+.recap-grid .snap:hover {
+    scale: 1.08;
+}
+
+/*
+   Foto bulan 1
+   Border lebih terang dan sedikit lebih besar. Lencana
+   "pencet aku" dikecilkan.
+*/
+.recap-grid .snap-main {
+    border-color: #E8A0B0;
+    scale: 1.12;
+}
+
+.recap-grid .snap-main:hover {
+    scale: 1.18;
+}
+
+.hint {
+    top: -12px;
+    right: -10px;
+    padding: 4px 9px;
+    font-size: 10px;
+}
+
+/*
+   Responsive recap
+   HP: kolom dikurangi supaya foto tidak terlalu kecil.
+*/
+@media (max-width: 700px) {
+    .recap-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px 10px;
+    }
+
+    .recap-grid .snap .cap {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .recap-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/*
+   15. FOTO GANJIL TIDAK DIREGANGKAN
+   Item grid tidak lagi ditarik setinggi baris, jadi tinggi tiap
+   kartu mengikuti fotonya dan label bulan selalu berada di atas
+   foto, baik bulan ganjil maupun genap. Susunan zig-zag tetap.
+*/
+.recap-grid {
+    align-items: start;
+}
+
+/*
+   16. BULAN 13 (FOTO DI TENGAH)
+   Foto di tengah, judul di kiri, pesan di kanan. Posisi foto
+   lurus dan sedikit miring ke kanan.
+*/
+.month-center {
+    gap: clamp(24px, 5vw, 70px);
+}
+
+.month-center .month-text {
+    max-width: 300px;
+}
+
+.month-left {
+    text-align: right;
+}
+
+.month-right {
+    text-align: left;
+}
+
+/*
+   Arah geser saat muncul
+   Judul masuk dari kiri, foto dari bawah, pesan dari kanan.
+*/
+.month-center .month-left  { --x: -50px; }
+.month-center .month-photo { --x: 0px; }
+.month-center .month-right { --x: 50px; }
+
+.month-center .month-photo .snap {
+    rotate: 2deg;
+}
+
+
+/*
+   17. HALAMAN SURAT
+   Amplop dan surat ditumpuk di satu tempat. Saat amplop ditekan,
+   class .open ditambahkan ke .finale dan semua animasi berjalan
+   berurutan lewat transition-delay: tutup terbuka, kertas naik,
+   amplop memudar, lalu surat muncul.
+*/
+.finale {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 24px;
+}
+
+.finale-stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 560px;
+}
+
+.finale-stage > * {
+    grid-area: 1 / 1;
+}
+
+/*
+   Pembungkus amplop
+   Berisi label, amplop, dan petunjuk. Memudar setelah amplop
+   terbuka.
+*/
+.envelope-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.finale.open .envelope-wrap {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+    pointer-events: none;
+    transition-delay: 1.4s;
+}
+
+.env-hint {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #C77D83;
+}
+
+/*
+   Amplop
+   Susunan lapisan dari belakang: badan belakang, kertas,
+   saku depan, tutup, dan segel.
+*/
+.envelope {
+    position: relative;
+    width: min(320px, 80vw);
+    aspect-ratio: 3 / 2;
+    perspective: 900px;
+    cursor: pointer;
+    animation: env-bob 3s ease-in-out infinite;
+}
+
+.finale.open .envelope {
+    animation: none;
+    cursor: default;
+}
+
+@keyframes env-bob {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -8px; }
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #6e2a3b;
+    border-radius: 6px;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(163, 67, 82, 0.25);
+}
+
+.env-paper {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 6%;
+    bottom: 10%;
+    z-index: 2;
+    border-radius: 3px;
+    background: repeating-linear-gradient(#fbebe8 0 14px, #ecc9c6 14px 15px);
+    transition: transform 0.9s ease 0.5s;
+}
+
+.finale.open .env-paper {
+    transform: translateY(-62%);
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(135deg, #8f3a4d, #7a2f40);
+    clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 6px;
+}
+
+.env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 54%;
+    z-index: 4;
+    background: linear-gradient(180deg, #a34352, #8f3a4d);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease, z-index 0s 0.4s;
+}
+
+.finale.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.env-seal {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #d86a7f, #a34352);
+    color: #FFF0EC;
+    font-size: 22px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+}
+
+.finale.open .env-seal {
+    opacity: 0;
+}
+
+/*
+   Surat
+   Tersembunyi sampai amplop terbuka, lalu naik dan membesar
+   perlahan setelah jeda 1.5 detik.
+*/
+.letter-card {
+    width: 100%;
+    padding: 44px 38px 36px;
+    text-align: left;
+    color: #49202D;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.7;
+    background: linear-gradient(180deg, #fbebe8, #f1cfcc);
+    border-radius: 6px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(163, 67, 82, 0.35),
+        0 0 40px rgba(163, 67, 82, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(50px) scale(0.9);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s;
+}
+
+.finale.open .letter-card {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 1.5s;
+}
+
+.letter-card p + p {
+    margin-top: 14px;
+}
+
+.letter-hi {
+    font-size: 30px;
+    font-style: italic;
+    color: #843849;
+}
+
+.letter-card .letter-sign {
+    margin-top: 22px;
+    font-style: italic;
+    color: #843849;
+}
+
+/*
+   Kolom balasan
+   Textarea dan tombol kirim di bagian bawah surat.
+*/
+.reply {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px dashed rgba(132, 56, 73, 0.5);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.reply-label {
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #A34352;
+}
+
+.reply textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(132, 56, 73, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    color: #49202D;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.reply textarea:focus {
+    border-color: #A34352;
+}
+
+.reply-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #843849, #A34352);
+    color: #FFF0EC;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.reply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(163, 67, 82, 0.35);
+}
+
+#reply-note {
+    min-height: 18px;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #843849;
+}
+
+
+/*
+   Responsive bulan 13 dan surat
+   HP: foto di atas, lalu judul, lalu pesan, semuanya di tengah.
+*/
+@media (max-width: 700px) {
+    .month-center .month-photo {
+        order: -1;
+    }
+
+    .month-left,
+    .month-right {
+        text-align: center;
+    }
+
+    .month-center .month-left,
+    .month-center .month-photo,
+    .month-center .month-right {
+        --x: 0px;
+    }
+
+    .letter-card {
+        padding: 34px 24px 28px;
+        font-size: 18px;
+    }
+}
+
+/*
+   18. HALAMAN VIDEO
+   Video memakai bingkai polaroid yang sama dengan foto lain
+   (class .snap), lengkap dengan lakban merah dan border krem.
+*/
+.video-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 24px;
+}
+
+.video-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+}
+
+/*
+   Bingkai polaroid video
+   --video-ratio mengatur bentuk video. Default 4 / 5 (tegak),
+   sama seperti foto lain.
+*/
+.snap-video {
+    --video-ratio: 16 / 9;
+    width: clamp(280px, 60vw, 640px);
+    rotate: -2deg;
+}
+
+.snap-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--video-ratio);
+    object-fit: cover;
+    background: #18080E;
+    border-radius: 2px;
+}
+
+/*
+   Lapisan merah tipis di atas foto dimatikan untuk video,
+   supaya warna video asli dan tombol putar tidak tertutup.
+*/
+.snap-video .photo::after {
+    display: none;
+}
